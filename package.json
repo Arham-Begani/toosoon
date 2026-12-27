@@ -1,0 +1,22 @@
+{
+  "name": "toosoon",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Checks the dates on a child's paper vaccine card against India's national schedule: was a dose given too soon, and is the next visit too soon?",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "check:second-opinion": "python3 check/second_opinion.py 100000 /tmp/toosoon-cases.jsonl && CASES=/tmp/toosoon-cases.jsonl vitest run test/second-opinion.test.ts",
+    "check:nudge": "vitest run test/nudge.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
