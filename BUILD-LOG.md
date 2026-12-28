@@ -14,4 +14,19 @@ The nudge test failed the first time. It showed that the made-up cards never rea
 rules for children catching up late, so the card generator was widened until they did.
 
 **Everything above was made before VentureForge opened (Monday 28 December, 6:30 am). It is not new work for
-that event.** No screen, wording or design exists yet.
+that event.** On Sunday evening's push no screen, wording or design existed, only notes on what to build.
+
+## Monday 28 December 2026: VentureForge opens at 6:30 am
+
+Everything from here on is new work for VentureForge.
+
+- `src/view.ts`: turns typed dates into what the screen shows, with 11 tests. One date per visit covers all its
+  vaccines, a future date on the last visit is a plan, and an early measles dose is still due.
+- `src/main.ts`, `src/marks.ts`, `src/style.css`: the page. One line runs down it, and every dose is drawn by how
+  many days it is from its first allowed day. Left of the line is too soon.
+- `src/slip.ts`: the questions for the nurse, on screen, on paper and as a picture to send.
+- `src/photo.ts`, `src/made-up-photo.ts`: a photo of the card beside the boxes. Nothing reads it.
+- `src/i18n.ts`: English, Hindi and Kannada.
+- `src/fonts/`: Anek and Kalam, cut from 1.5 MB to 0.45 MB.
+- `vite.config.ts`: a service worker, so the page opens without internet after the first visit.
+- `check/like_a_user.py`: 31 checks with real typing, clicks and drags, on a laptop and a phone size.
