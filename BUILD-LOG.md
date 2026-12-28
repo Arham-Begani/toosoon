@@ -30,3 +30,6 @@ Everything from here on is new work for VentureForge.
 - `src/fonts/`: Anek and Kalam, cut from 1.5 MB to 0.45 MB.
 - `vite.config.ts`: a service worker, so the page opens without internet after the first visit.
 - `check/like_a_user.py`: 31 checks with real typing, clicks and drags, on a laptop and a phone size.
+- `public/brief.pdf`: the one-page business brief.
+- `public/film.mp4`: a two-minute film of the real page, with typed dates, a real drag and no staged results. The title
+  cards and the two charts are drawn in code from the survey's numbers and the 100,000-card comparison.
