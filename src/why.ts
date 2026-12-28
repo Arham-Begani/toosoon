@@ -9,7 +9,7 @@ const SHORT: Record<Ref['source'], string> = {
 
 function earliest(d: Dose): string {
   if (d.age) return WORDS.en.span(d.age);
-  return d.n === 0 ? 'Birth' : 'No age of its own';
+  return d.n === 0 ? 'Birth' : 'No set age';
 }
 
 function gap(d: Dose): string {
@@ -37,7 +37,15 @@ export function whySection(w: Words, lang: Lang): HTMLElement {
         'In a 2015 survey in Tamil Nadu, 1,991 children had cards showing every vaccine. For 228 of them, at least one dose was mistimed. Most often it was measles before 270 days of age (137 children) or two pentavalent doses less than 28 days apart (103). ',
         h('a', { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5555068/' }, 'Murhekar and others, 2017'),
       ),
-      h('p', {}, 'The health ministry gives the reason: with a shorter gap, the body may not make enough antibodies. ', link({ source: 'moFaq', where: 'page 280' })),
+      h('p', {},
+        'Across India, a 2019 to 2021 survey looked at 48,928 children who had their measles vaccine. 3.6% got it early, by three days or more. ',
+        h('a', { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11927836/' }, 'Debnath and others, 2024'),
+      ),
+      h('p', {}, 'The health ministry gives the reason a gap matters: when it is shorter, the body may not make enough antibodies. ', link({ source: 'moFaq', where: 'page 280' })),
+      h('p', {},
+        'Dates are also hard to work out by hand. At six centres in Pakistan and Bangladesh, trained vaccinators scheduled 96.8% of due doses correctly. Software with fixed rules scheduled 99.8%. That was a different tool for health workers, not this one. ',
+        h('a', { href: 'https://pediatrics.jmir.org/2023/1/e40269' }, 'JMIR Pediatrics and Parenting, 2023'),
+      ),
 
       h('h2', {}, 'Where each rule comes from'),
       h('p', {}, 'These are the only vaccine numbers in TooSoon. There is no AI in the answer.'),

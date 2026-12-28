@@ -66,7 +66,7 @@ export interface Words {
   hPlanSoon: (day: string, n: number) => string;
   hPlanAlso: (day: string) => string;
   hPlanOk: (day: string) => string;
-  hNext: (visit: string, day: string) => string;
+  hNext: (day: string) => string;
   hNextNow: (visit: string) => string;
   hDoses: (names: string[], day: string | null) => string;
   hMisread: string;
@@ -157,7 +157,7 @@ const en: Words = {
   hPlanSoon: (d, n) => `${d} is ${en.soonBy(n)}.`,
   hPlanAlso: (d) => `${d} is too soon as well.`,
   hPlanOk: (d) => `${d} is fine.`,
-  hNext: (v, d) => `The ${v.replace(' weeks', '-week').replace(' months', '-month').replace(' years', '-year')} vaccines open on ${d}.`,
+  hNext: (d) => `Next visit from ${d}.`,
   hNextNow: (v) => `The ${v === 'Birth' ? 'birth' : v.replace(' weeks', '-week').replace(' months', '-month').replace(' years', '-year')} vaccines are allowed now.`,
   hDoses: (names, d) => `${en.list(names)} ${names.length > 1 ? 'are' : 'is'} allowed ${d === null ? 'now' : `from ${d}`}.`,
   hMisread: 'Check one date first.',
@@ -257,7 +257,7 @@ const hi: Words = {
   hPlanSoon: (d, n) => `${d} ${n} दिन जल्दी है।`,
   hPlanAlso: (d) => `${d} भी जल्दी है।`,
   hPlanOk: (d) => `${d} ठीक है।`,
-  hNext: (v, d) => `${v} वाले टीके ${d} से लग सकते हैं।`,
+  hNext: (d) => `अगली बार ${d} से।`,
   hNextNow: (v) => `${v} वाले टीके अब लग सकते हैं।`,
   hDoses: (names, d) => `${hi.list(names)}: ${d === null ? 'अब' : `${d} से`} लग सकता है।`,
   hMisread: 'पहले एक तारीख देख लें।',
@@ -356,7 +356,7 @@ const kn: Words = {
   hPlanSoon: (d, n) => `${d} ${n} ದಿನ ಬೇಗವಾಗುತ್ತದೆ.`,
   hPlanAlso: (d) => `${d} ಕೂಡ ಬೇಗವಾಗುತ್ತದೆ.`,
   hPlanOk: (d) => `${d} ಸರಿ.`,
-  hNext: (v, d) => `${v}: ಲಸಿಕೆಗಳನ್ನು ${d} ರಿಂದ ಕೊಡಬಹುದು.`,
+  hNext: (d) => `ಮುಂದಿನ ಭೇಟಿ ${d} ರಿಂದ.`,
   hNextNow: (v) => `${v}: ಲಸಿಕೆಗಳನ್ನು ಈಗ ಕೊಡಬಹುದು.`,
   hDoses: (names, d) => `${kn.list(names)}: ${d === null ? 'ಈಗ' : `${d} ರಿಂದ`} ಕೊಡಬಹುದು.`,
   hMisread: 'ಮೊದಲು ಒಂದು ದಿನಾಂಕ ನೋಡಿ.',

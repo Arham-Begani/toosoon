@@ -291,7 +291,7 @@ function headline(v: View): { say: string[]; todo: string[] } {
     if (!v.early.length && v.given) say.push(w.hNoneEarly);
     const now = v.next.opens <= today;
     const row = w.visit[v.next.row];
-    if (v.next.whole) say.push(now ? w.hNextNow(row) : w.hNext(row, long(lang, v.next.opens)));
+    if (v.next.whole) say.push(now ? w.hNextNow(row) : w.hNext(long(lang, v.next.opens)));
     else say.push(w.hDoses(v.next.doses.map((n) => NAME[n.dose]), now ? null : long(lang, v.next.opens)));
   } else if (!v.early.length) {
     say.push(w.hNoneEarly, w.hDone);

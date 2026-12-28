@@ -64,8 +64,8 @@ export function dateOf(t: Typed, id: DoseId): Day | null {
 }
 
 function groupKey(m: Omit<Mark, 'doses'>): string {
-  // Doses that were given in time need no telling apart. The mark shows the closest one.
-  return m.kind === 'ok' ? `ok|${m.on}` : `${m.kind}|${m.on}|${m.opens}|${m.misread?.why ?? ''}`;
+  // Doses that are in time need no telling apart. The mark shows the closest one.
+  return m.kind === 'ok' || m.kind === 'plan-ok' ? `${m.kind}|${m.on}` : `${m.kind}|${m.on}|${m.opens}|${m.misread?.why ?? ''}`;
 }
 
 function group(items: (Omit<Mark, 'doses'> & { dose: DoseId })[]): Mark[] {

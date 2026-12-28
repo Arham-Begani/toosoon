@@ -14,14 +14,15 @@ function seeded(n: number): () => number {
  * Draws a "photo" of a made-up paper card with the sample's dates on it, for
  * trying the photo panel without a real child's card. The layout is invented.
  */
-export async function madeUpPhoto(t: Typed): Promise<Blob> {
+export async function madeUpPhoto(t: Typed, scale = 1): Promise<Blob> {
   await Promise.all([document.fonts.load('40px Kalam', '0123456789/'), document.fonts.load('700 40px Anek', 'Aa')]);
   const W = 1600;
   const H = 1120;
   const c = document.createElement('canvas');
-  c.width = W;
-  c.height = H;
+  c.width = W * scale;
+  c.height = H * scale;
   const x = c.getContext('2d')!;
+  x.scale(scale, scale);
   const r = seeded(7);
 
   // A cotton cloth: two sets of faint threads.
